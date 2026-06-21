@@ -8,7 +8,7 @@
     <meta property="og:description" content="Hands-on AI & Robotics workshop for young learners. Beginner friendly, project-based, mentor-guided. Enroll for the July 2026 cohort.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://images.unsplash.com/photo-1483389127117-b6a2102724ae?w=1200&h=630&fit=crop">
-    <meta name="theme-color" content="#5b6cf5">
+    <meta name="theme-color" content="#6366f1">
     <title>AI & Robotics Summer Workshop for Kids (8–14) | MySchool</title>
     <style>
         * {
@@ -35,6 +35,7 @@
 
         html {
             scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
@@ -43,121 +44,80 @@
             line-height: 1.6;
             background-color: #ffffff;
             overflow-x: hidden;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
         }
 
         /* SCROLLBAR STYLING */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--light-bg);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary-blue);
-            border-radius: 5px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-purple);
-        }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--light-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-purple); }
 
         /* ANIMATIONS */
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-
         @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
         }
-
         @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
         }
-
         @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
-
         @keyframes shimmer {
-            0% {
-                background-position: -1000px 0;
-            }
-            100% {
-                background-position: 1000px 0;
-            }
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
         }
-
         @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.7;
-            }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
         }
-
         @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes rippleEffect {
+            to { transform: scale(2.5); opacity: 0; }
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+        }
+
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .animate-slide-in-right { animation: slideInRight 0.6s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.6s ease-out forwards; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .animate-fade-in-up {
-            animation: fadeInUp 0.6s ease-out forwards;
-        }
-
-        .animate-fade-in {
-            animation: fadeIn 0.6s ease-out forwards;
-        }
-
-        .animate-slide-in-right {
-            animation: slideInRight 0.6s ease-out forwards;
-        }
-
-        .animate-scale-in {
-            animation: scaleIn 0.6s ease-out forwards;
         }
 
         /* HEADER & NAVBAR */
@@ -167,14 +127,12 @@
             z-index: 1000;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
             box-shadow: var(--shadow-sm);
             transition: all 0.3s ease;
         }
-
-        header.scrolled {
-            box-shadow: var(--shadow-md);
-        }
+        header.scrolled { box-shadow: var(--shadow-md); }
 
         nav {
             max-width: 1200px;
@@ -183,6 +141,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
         }
 
         .logo {
@@ -194,18 +153,16 @@
             background-clip: text;
             text-decoration: none;
             transition: transform 0.3s ease;
+            white-space: nowrap;
         }
-
-        .logo:hover {
-            transform: scale(1.05);
-        }
+        .logo:hover { transform: scale(1.05); }
 
         .nav-links {
             display: flex;
             gap: 2rem;
             list-style: none;
+            align-items: center;
         }
-
         .nav-links a {
             color: var(--text-dark);
             text-decoration: none;
@@ -213,7 +170,6 @@
             position: relative;
             transition: color 0.3s ease;
         }
-
         .nav-links a::after {
             content: '';
             position: absolute;
@@ -224,13 +180,13 @@
             background: linear-gradient(90deg, var(--primary-purple), var(--primary-blue));
             transition: width 0.3s ease;
         }
+        .nav-links a:hover { color: var(--primary-purple); }
+        .nav-links a:hover::after { width: 100%; }
 
-        .nav-links a:hover {
-            color: var(--primary-purple);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
         }
 
         .nav-cta {
@@ -244,16 +200,11 @@
             box-shadow: var(--shadow-md);
             border: none;
             cursor: pointer;
+            font-size: 1rem;
+            white-space: nowrap;
         }
-
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .nav-cta:active {
-            transform: translateY(0);
-        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .nav-cta:active { transform: translateY(0); }
 
         .mobile-menu-btn {
             display: none;
@@ -262,6 +213,8 @@
             font-size: 1.5rem;
             cursor: pointer;
             color: var(--text-dark);
+            padding: 0.25rem 0.5rem;
+            line-height: 1;
         }
 
         /* HERO SECTION */
@@ -277,7 +230,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .hero::before {
             content: '';
             position: absolute;
@@ -289,7 +241,6 @@
             pointer-events: none;
             z-index: 1;
         }
-
         .hero::after {
             content: '';
             position: absolute;
@@ -301,11 +252,7 @@
             pointer-events: none;
             z-index: 1;
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
+        .hero-content { position: relative; z-index: 2; }
 
         .hero-badge {
             display: inline-block;
@@ -321,15 +268,14 @@
         }
 
         .hero h1 {
-            font-size: 1.8rem;
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
             font-weight: 800;
             line-height: 1.3;
             margin-bottom: 1.5rem;
             color: var(--text-dark);
             animation: fadeInUp 0.8s ease-out 0.1s backwards;
         }
-
-        .hero h1 span {
+        .hero h1 .highlight {
             background: linear-gradient(135deg, var(--primary-purple), var(--secondary-orange));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -337,7 +283,7 @@
         }
 
         .hero p {
-            font-size: 1.1rem;
+            font-size: clamp(1rem, 2vw, 1.1rem);
             color: var(--text-light);
             margin-bottom: 2rem;
             line-height: 1.8;
@@ -346,17 +292,12 @@
 
         .hero-features {
             display: flex;
-            gap: 2rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
             margin-bottom: 2rem;
             animation: fadeInUp 0.8s ease-out 0.3s backwards;
         }
-
-        .hero-feature {
-            display: flex;
-            gap: 0.75rem;
-            align-items: center;
-        }
-
+        .hero-feature { display: flex; gap: 0.75rem; align-items: center; }
         .hero-feature-icon {
             width: 32px;
             height: 32px;
@@ -372,6 +313,7 @@
 
         .hero-cta {
             display: flex;
+            flex-wrap: wrap;
             gap: 1rem;
             margin-top: 2rem;
             animation: fadeInUp 0.8s ease-out 0.4s backwards;
@@ -391,31 +333,10 @@
             display: inline-block;
             position: relative;
             overflow: hidden;
+            font-size: 1rem;
         }
-
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: left 0.3s ease;
-        }
-
-        .btn-primary:hover::before {
-            left: 100%;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-xl);
-        }
-
-        .btn-primary:active {
-            transform: translateY(-1px);
-        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-xl); }
+        .btn-primary:active { transform: translateY(-1px); }
 
         .btn-secondary {
             background: transparent;
@@ -428,18 +349,17 @@
             cursor: pointer;
             transition: all 0.3s ease;
             display: inline-block;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
         }
-
         .btn-secondary:hover {
             background: var(--primary-purple);
             color: white;
             transform: translateY(-3px);
             box-shadow: var(--shadow-lg);
         }
-
-        .btn-secondary:active {
-            transform: translateY(-1px);
-        }
+        .btn-secondary:active { transform: translateY(-1px); }
 
         .hero-pricing {
             font-size: 0.95rem;
@@ -447,20 +367,16 @@
             margin-top: 1rem;
             animation: fadeInUp 0.8s ease-out 0.5s backwards;
         }
-
-        .hero-pricing strong {
-            color: var(--text-dark);
-            font-weight: 700;
-        }
+        .hero-pricing strong { color: var(--text-dark); font-weight: 700; }
 
         .hero-image {
             position: relative;
+            z-index: 2;
             animation: float 3s ease-in-out infinite;
         }
-
         .hero-image img {
             width: 100%;
-            height: auto;
+            border-radius: 16px;
             filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
         }
 
@@ -471,21 +387,15 @@
             padding: 4rem 2rem;
             scroll-margin-top: 100px;
         }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
+        .section-header { text-align: center; margin-bottom: 3rem; }
         .section-header h2 {
-            font-size: 2.5rem;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
             font-weight: 800;
             margin-bottom: 0.5rem;
             color: var(--text-dark);
         }
-
         .section-header p {
-            font-size: 1.1rem;
+            font-size: clamp(1rem, 2vw, 1.1rem);
             color: var(--text-light);
             max-width: 600px;
             margin: 0 auto;
@@ -493,10 +403,9 @@
 
         .details-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 1.5rem;
         }
-
         .detail-card {
             background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
             padding: 2rem;
@@ -504,22 +413,12 @@
             text-align: center;
             border: 1px solid rgba(99, 102, 241, 0.1);
             transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease-out forwards;
-            opacity: 0;
         }
-
-        .detail-card:nth-child(1) { animation-delay: 0s; }
-        .detail-card:nth-child(2) { animation-delay: 0.1s; }
-        .detail-card:nth-child(3) { animation-delay: 0.2s; }
-        .detail-card:nth-child(4) { animation-delay: 0.3s; }
-        .detail-card:nth-child(5) { animation-delay: 0.4s; }
-
         .detail-card:hover {
             transform: translateY(-10px);
             box-shadow: var(--shadow-lg);
             border-color: var(--primary-purple);
         }
-
         .detail-card h3 {
             font-size: 0.9rem;
             font-weight: 700;
@@ -528,7 +427,6 @@
             letter-spacing: 0.5px;
             margin-bottom: 0.75rem;
         }
-
         .detail-card-value {
             font-size: 1.75rem;
             font-weight: 800;
@@ -538,11 +436,7 @@
             background-clip: text;
             margin-bottom: 0.5rem;
         }
-
-        .detail-card-desc {
-            font-size: 0.85rem;
-            color: var(--text-light);
-        }
+        .detail-card-desc { font-size: 0.85rem; color: var(--text-light); }
 
         /* WHY JOIN SECTION */
         .why-join {
@@ -550,19 +444,13 @@
             padding: 4rem 2rem;
             scroll-margin-top: 100px;
         }
-
-        .why-join-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
+        .why-join-container { max-width: 1200px; margin: 0 auto; }
         .why-join-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 2rem;
             margin-top: 3rem;
         }
-
         .feature-card {
             background: white;
             padding: 2rem;
@@ -570,12 +458,9 @@
             box-shadow: var(--shadow-md);
             transition: all 0.3s ease;
             border: 1px solid var(--border-color);
-            animation: fadeInUp 0.6s ease-out forwards;
-            opacity: 0;
             position: relative;
             overflow: hidden;
         }
-
         .feature-card::before {
             content: '';
             position: absolute;
@@ -588,23 +473,8 @@
             transition: transform 0.3s ease;
             transform-origin: left;
         }
-
-        .feature-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .feature-card:nth-child(1) { animation-delay: 0s; }
-        .feature-card:nth-child(2) { animation-delay: 0.1s; }
-        .feature-card:nth-child(3) { animation-delay: 0.2s; }
-        .feature-card:nth-child(4) { animation-delay: 0.3s; }
-        .feature-card:nth-child(5) { animation-delay: 0.4s; }
-        .feature-card:nth-child(6) { animation-delay: 0.5s; }
-
-        .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-lg);
-        }
-
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
         .feature-icon {
             width: 50px;
             height: 50px;
@@ -617,25 +487,17 @@
             margin-bottom: 1rem;
             transition: all 0.3s ease;
         }
-
         .feature-card:hover .feature-icon {
             background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue));
-            color: white;
             transform: scale(1.1) rotate(5deg);
         }
-
         .feature-card h3 {
             font-size: 1.25rem;
             font-weight: 700;
             margin-bottom: 0.75rem;
             color: var(--text-dark);
         }
-
-        .feature-card p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
+        .feature-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; }
 
         /* LEARNING OUTCOMES SECTION */
         .learning-outcomes {
@@ -644,38 +506,24 @@
             padding: 4rem 2rem;
             scroll-margin-top: 100px;
         }
-
         .outcomes-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             margin-top: 3rem;
         }
-
         .outcome-card {
             background: white;
             border-radius: 12px;
             padding: 2rem;
             border: 1px solid var(--border-color);
             transition: all 0.3s ease;
-            animation: fadeInUp 0.6s ease-out forwards;
-            opacity: 0;
-            position: relative;
         }
-
-        .outcome-card:nth-child(1) { animation-delay: 0s; }
-        .outcome-card:nth-child(2) { animation-delay: 0.1s; }
-        .outcome-card:nth-child(3) { animation-delay: 0.2s; }
-        .outcome-card:nth-child(4) { animation-delay: 0.3s; }
-        .outcome-card:nth-child(5) { animation-delay: 0.4s; }
-        .outcome-card:nth-child(6) { animation-delay: 0.5s; }
-
         .outcome-card:hover {
             transform: translateY(-8px);
             box-shadow: var(--shadow-lg);
             border-color: var(--primary-purple);
         }
-
         .outcome-number {
             display: flex;
             align-items: center;
@@ -690,23 +538,14 @@
             margin-bottom: 1rem;
             transition: all 0.3s ease;
         }
-
-        .outcome-card:hover .outcome-number {
-            transform: scale(1.1) rotate(5deg);
-        }
-
+        .outcome-card:hover .outcome-number { transform: scale(1.1) rotate(5deg); }
         .outcome-card h3 {
             font-size: 1.25rem;
             font-weight: 700;
             margin-bottom: 0.75rem;
             color: var(--text-dark);
         }
-
-        .outcome-card p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
+        .outcome-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; }
 
         /* FAQ SECTION */
         .faq {
@@ -714,41 +553,21 @@
             padding: 4rem 2rem;
             scroll-margin-top: 100px;
         }
-
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-list {
-            margin-top: 3rem;
-        }
-
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-list { margin-top: 3rem; }
         .faq-item {
             background: white;
             border-radius: 12px;
             margin-bottom: 1.5rem;
             border: 1px solid var(--border-color);
             overflow: hidden;
-            animation: fadeInUp 0.6s ease-out forwards;
-            opacity: 0;
             transition: all 0.3s ease;
         }
-
-        .faq-item:nth-child(1) { animation-delay: 0s; }
-        .faq-item:nth-child(2) { animation-delay: 0.1s; }
-        .faq-item:nth-child(3) { animation-delay: 0.2s; }
-        .faq-item:nth-child(4) { animation-delay: 0.3s; }
-        .faq-item:nth-child(5) { animation-delay: 0.4s; }
-
-        .faq-item:hover {
-            box-shadow: var(--shadow-lg);
-            border-color: var(--primary-purple);
-        }
-
+        .faq-item:hover { box-shadow: var(--shadow-lg); border-color: var(--primary-purple); }
         .faq-question {
             width: 100%;
             padding: 1.5rem;
+            padding-right: 3.5rem;
             background: white;
             border: none;
             cursor: pointer;
@@ -761,65 +580,32 @@
             align-items: center;
             transition: all 0.3s ease;
             position: relative;
+            font-family: inherit;
         }
-
-        .faq-question:hover {
-            color: var(--primary-purple);
-            background: rgba(99, 102, 241, 0.02);
-        }
-
-        .faq-question::after {
-            content: '';
-            width: 24px;
-            height: 24px;
-            border: 2px solid var(--primary-purple);
-            border-radius: 4px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-            margin-left: 1rem;
-        }
-
+        .faq-question:hover { color: var(--primary-purple); background: rgba(99, 102, 241, 0.02); }
         .faq-question::before {
             content: '▼';
             position: absolute;
-            right: 1.75rem;
+            right: 1.5rem;
             color: var(--primary-purple);
             font-size: 0.75rem;
             transition: transform 0.3s ease;
         }
-
-        .faq-item.active .faq-question {
-            color: var(--primary-purple);
-            background: rgba(99, 102, 241, 0.05);
-        }
-
-        .faq-item.active .faq-question::before {
-            transform: rotate(180deg);
-        }
-
+        .faq-item.active .faq-question { color: var(--primary-purple); background: rgba(99, 102, 241, 0.05); }
+        .faq-item.active .faq-question::before { transform: rotate(180deg); }
         .faq-answer {
-            padding: 0;
+            padding: 0 1.5rem;
             max-height: 0;
             overflow: hidden;
             transition: all 0.3s ease;
             background: rgba(99, 102, 241, 0.02);
         }
-
         .faq-item.active .faq-answer {
             max-height: 500px;
             padding: 1.5rem;
             border-top: 1px solid var(--border-color);
         }
-
-        .faq-answer p {
-            color: var(--text-light);
-            line-height: 1.8;
-            margin: 0;
-        }
+        .faq-answer p { color: var(--text-light); line-height: 1.8; margin: 0; }
 
         /* REGISTRATION SECTION */
         .registration {
@@ -829,7 +615,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .registration::before {
             content: '';
             position: absolute;
@@ -840,7 +625,6 @@
             background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
             pointer-events: none;
         }
-
         .registration::after {
             content: '';
             position: absolute;
@@ -851,7 +635,6 @@
             background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
             pointer-events: none;
         }
-
         .registration-container {
             max-width: 1200px;
             margin: 0 auto;
@@ -862,20 +645,27 @@
             position: relative;
             z-index: 2;
         }
-
         .registration-content h2 {
-            font-size: 2.5rem;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
             font-weight: 800;
             color: white;
             margin-bottom: 1rem;
         }
-
         .registration-content p {
             color: rgba(255, 255, 255, 0.9);
             font-size: 1.05rem;
             margin-bottom: 2rem;
             line-height: 1.8;
         }
+        .registration-benefits { list-style: none; margin-top: 2rem; }
+        .registration-benefits li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+        }
+        .registration-benefits .check { font-size: 1.5rem; }
 
         .registration-form {
             background: white;
@@ -884,11 +674,7 @@
             box-shadow: var(--shadow-xl);
             animation: slideInRight 0.6s ease-out;
         }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
+        .form-group { margin-bottom: 1.5rem; }
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
@@ -896,7 +682,6 @@
             color: var(--text-dark);
             font-size: 0.95rem;
         }
-
         .form-group input {
             width: 100%;
             padding: 0.75rem;
@@ -906,21 +691,13 @@
             transition: all 0.3s ease;
             font-family: inherit;
         }
-
         .form-group input:focus {
             outline: none;
             border-color: var(--primary-purple);
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
         }
-
-        .form-group input:hover {
-            border-color: var(--primary-blue);
-        }
-
-        .form-group input::placeholder {
-            color: var(--text-light);
-        }
-
+        .form-group input:hover { border-color: var(--primary-blue); }
+        .form-group input::placeholder { color: var(--text-light); }
         .form-submit {
             width: 100%;
             background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue));
@@ -935,27 +712,14 @@
             position: relative;
             overflow: hidden;
         }
-
-        .form-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .form-submit:active {
-            transform: translateY(0);
-        }
-
-        .form-submit:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
+        .form-submit:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .form-submit:active { transform: translateY(0); }
+        .form-submit:disabled { opacity: 0.7; cursor: not-allowed; }
         .form-submit.loading {
             background: linear-gradient(-45deg, var(--primary-purple), var(--primary-blue), var(--primary-purple), var(--primary-blue));
             background-size: 400% 400%;
             animation: shimmer 2s infinite;
         }
-
         .form-feedback {
             margin-top: 1rem;
             padding: 1rem;
@@ -963,21 +727,18 @@
             display: none;
             animation: fadeIn 0.3s ease;
         }
-
         .form-feedback.success {
             background: rgba(34, 197, 94, 0.1);
             color: #16a34a;
             display: block;
             border-left: 4px solid #16a34a;
         }
-
         .form-feedback.error {
             background: rgba(239, 68, 68, 0.1);
             color: #dc2626;
             display: block;
             border-left: 4px solid #dc2626;
         }
-
         .form-note {
             font-size: 0.8rem;
             color: var(--text-light);
@@ -986,21 +747,15 @@
         }
 
         /* FOOTER */
-        footer {
-            background: var(--dark-bg);
-            color: white;
-            padding: 3rem 2rem;
-        }
-
+        footer { background: var(--dark-bg); color: white; padding: 3rem 2rem; }
         .footer-container {
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 2rem;
             margin-bottom: 2rem;
         }
-
         .footer-section h3 {
             font-size: 1.1rem;
             font-weight: 700;
@@ -1010,11 +765,8 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
+        .footer-section p { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
+        .footer-section ul { list-style: none; }
         .footer-section a {
             color: rgba(255, 255, 255, 0.7);
             text-decoration: none;
@@ -1022,12 +774,7 @@
             display: inline-block;
             margin-bottom: 0.5rem;
         }
-
-        .footer-section a:hover {
-            color: white;
-            transform: translateX(5px);
-        }
-
+        .footer-section a:hover { color: white; transform: translateX(5px); }
         .footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: 2rem;
@@ -1035,122 +782,85 @@
             color: rgba(255, 255, 255, 0.6);
         }
 
-        /* RESPONSIVE DESIGN */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                padding: 2rem 1rem;
-                min-height: auto;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero-features {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .workshop-details {
-                padding: 2rem 1rem;
-            }
-
-            .details-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .why-join {
-                padding: 2rem 1rem;
-            }
-
-            .why-join-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .learning-outcomes {
-                padding: 2rem 1rem;
-            }
-
-            .outcomes-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .faq {
-                padding: 2rem 1rem;
-            }
-
-            .faq-container {
-                max-width: 100%;
-            }
-
-            .registration {
-                padding: 2rem 1rem;
-            }
-
-            .registration-container {
-                grid-template-columns: 1fr;
-            }
-
-            .registration-content h2 {
-                font-size: 1.75rem;
-            }
-
-            .section-header h2 {
-                font-size: 1.75rem;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            nav {
-                padding: 1rem;
-            }
-
-            .hero-cta {
-                flex-direction: column;
-            }
-
-            .hero h1 {
-                font-size: 1.5rem;
-            }
-
-            .btn-primary,
-            .btn-secondary {
-                width: 100%;
-                text-align: center;
-            }
-
-            .section-header h2 {
-                font-size: 1.5rem;
-            }
-
-            .registration-content h2 {
-                font-size: 1.5rem;
-            }
-        }
-
-        /* SCROLL REVEAL ANIMATION */
+        /* SCROLL REVEAL */
         .scroll-reveal {
             opacity: 0;
             transform: translateY(30px);
             transition: all 0.6s ease-out;
         }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
 
-        .scroll-reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+        /* ===== RESPONSIVE: TABLET ===== */
+        @media (max-width: 992px) {
+            .hero { gap: 2rem; }
+            .registration-container { gap: 2rem; }
+        }
+
+        /* ===== RESPONSIVE: MOBILE/SMALL TABLET ===== */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding: 0.5rem 0;
+                box-shadow: var(--shadow-md);
+                border-bottom: 1px solid var(--border-color);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links li { width: 100%; }
+            .nav-links a {
+                display: block;
+                width: 100%;
+                padding: 0.9rem 2rem;
+            }
+            .nav-links a::after { display: none; }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 2.5rem 1.25rem;
+                min-height: auto;
+                text-align: center;
+            }
+            .hero-content { order: 2; }
+            .hero-image { order: 1; max-width: 380px; margin: 0 auto; }
+            .hero-features { justify-content: center; }
+            .hero-cta { justify-content: center; }
+
+            .workshop-details,
+            .learning-outcomes { padding: 3rem 1.25rem; }
+            .why-join, .faq, .registration { padding: 3rem 1.25rem; }
+
+            .registration-container { grid-template-columns: 1fr; }
+            .registration-content { text-align: center; }
+            .registration-benefits li { justify-content: center; }
+
+            .section-header { margin-bottom: 2rem; }
+            .faq-container { max-width: 100%; }
+            footer { padding: 2.5rem 1.25rem; }
+        }
+
+        /* ===== RESPONSIVE: PHONES ===== */
+        @media (max-width: 480px) {
+            nav { padding: 1rem 1.25rem; }
+            .logo { font-size: 1.25rem; }
+            .nav-cta { padding: 0.6rem 1.1rem; font-size: 0.9rem; }
+
+            .hero { padding: 2rem 1rem; }
+            .hero-features { flex-direction: column; align-items: center; gap: 1rem; }
+            .hero-cta { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+
+            .detail-card, .feature-card, .outcome-card { padding: 1.5rem; }
+            .faq-question { padding: 1.25rem; padding-right: 3rem; font-size: 1rem; }
+            .registration-form { padding: 1.5rem; }
         }
     </style>
 </head>
@@ -1159,13 +869,15 @@
     <header id="header">
         <nav>
             <a href="#top" class="logo">🚀 MySchool</a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#details">Workshop Details</a></li>
                 <li><a href="#outcomes">Learning Outcomes</a></li>
                 <li><a href="#faq">FAQ</a></li>
             </ul>
-            <button class="nav-cta" onclick="scrollToSection('#register')">Register</button>
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <div class="nav-actions">
+                <button class="nav-cta" onclick="scrollToSection('#register')">Register</button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            </div>
         </nav>
     </header>
 
@@ -1173,9 +885,9 @@
     <section class="hero" id="top">
         <div class="hero-content">
             <div class="hero-badge">Summer 2026 Cohort · Limited Seats</div>
-            <h1>Spark curiosity with <span>AI & Robotics</span><span>   this summer.</span></h1>
+            <h1>Spark curiosity with <span class="highlight">AI &amp; Robotics</span> this summer.</h1>
             <p>A hands-on 4-week online workshop where young learners build real AI mini-projects, explore robotics fundamentals, and grow into confident problem-solvers — guided by mentors who love teaching.</p>
-            
+
             <div class="hero-features">
                 <div class="hero-feature">
                     <div class="hero-feature-icon">👥</div>
@@ -1202,17 +914,16 @@
         </div>
 
         <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=500&fit=crop" alt="Children building an AI robotics project">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=500&fit=crop" alt="Children building an AI robotics project" loading="eager">
         </div>
     </section>
 
     <!-- WORKSHOP DETAILS SECTION -->
     <section class="workshop-details" id="details">
-        <div class="section-header">
+        <div class="section-header scroll-reveal">
             <h2>Workshop at a glance</h2>
             <p>Everything parents need to know. Clear details, transparent pricing, and a structure designed to fit comfortably around school and play.</p>
         </div>
-
         <div class="details-grid">
             <div class="detail-card scroll-reveal">
                 <h3>Age Group</h3>
@@ -1245,11 +956,10 @@
     <!-- WHY JOIN SECTION -->
     <section class="why-join">
         <div class="why-join-container">
-            <div class="section-header">
+            <div class="section-header scroll-reveal">
                 <h2>Why families choose us</h2>
                 <p>A workshop built for genuine learning. We focus on understanding, creativity, and confidence — not just clicking through slides.</p>
             </div>
-
             <div class="why-join-grid">
                 <div class="feature-card scroll-reveal">
                     <div class="feature-icon">🎯</div>
@@ -1259,7 +969,7 @@
                 <div class="feature-card scroll-reveal">
                     <div class="feature-icon">💬</div>
                     <h3>Live Interactive Sessions</h3>
-                    <p>Small-batch classes with real-time Q&A and screen sharing.</p>
+                    <p>Small-batch classes with real-time Q&amp;A and screen sharing.</p>
                 </div>
                 <div class="feature-card scroll-reveal">
                     <div class="feature-icon">🛠️</div>
@@ -1287,11 +997,10 @@
 
     <!-- LEARNING OUTCOMES SECTION -->
     <section class="learning-outcomes" id="outcomes">
-        <div class="section-header">
+        <div class="section-header scroll-reveal">
             <h2>What students take home</h2>
             <p>Real skills, not just buzzwords. By the end of the workshop, students walk away with knowledge they can demonstrate — and projects they're proud to show.</p>
         </div>
-
         <div class="outcomes-grid">
             <div class="outcome-card scroll-reveal">
                 <div class="outcome-number">01</div>
@@ -1320,7 +1029,7 @@
             </div>
             <div class="outcome-card scroll-reveal">
                 <div class="outcome-number">06</div>
-                <h3>Creativity & Innovation</h3>
+                <h3>Creativity &amp; Innovation</h3>
                 <p>Use new tools to express ideas — and gain the courage to try, fail, and try again.</p>
             </div>
         </div>
@@ -1329,52 +1038,37 @@
     <!-- FAQ SECTION -->
     <section class="faq" id="faq">
         <div class="faq-container">
-            <div class="section-header">
+            <div class="section-header scroll-reveal">
                 <h2>Frequently asked</h2>
                 <p>Questions parents often ask. Still curious? Write to us anytime — we usually reply within a few hours.</p>
             </div>
-
             <div class="faq-list">
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)">
-                        Is prior coding experience required?
-                    </button>
+                    <button class="faq-question" onclick="toggleFAQ(this)">Is prior coding experience required?</button>
                     <div class="faq-answer">
                         <p>No, not at all! Our curriculum is designed from the ground up for complete beginners. We start with fundamental concepts and build up gradually. The only requirement is curiosity and enthusiasm.</p>
                     </div>
                 </div>
-
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)">
-                        Are the sessions recorded?
-                    </button>
+                    <button class="faq-question" onclick="toggleFAQ(this)">Are the sessions recorded?</button>
                     <div class="faq-answer">
                         <p>Yes! All live sessions are recorded and available to students for 6 months after the workshop ends. This way, if your child misses a session or wants to revisit material, they can watch anytime.</p>
                     </div>
                 </div>
-
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)">
-                        What device is required?
-                    </button>
+                    <button class="faq-question" onclick="toggleFAQ(this)">What device is required?</button>
                     <div class="faq-answer">
                         <p>A computer (Windows, Mac, or Linux) or a tablet with a webcam and stable internet is sufficient. We provide all software tools and materials. A good internet connection (at least 2 Mbps) is recommended.</p>
                     </div>
                 </div>
-
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)">
-                        Will students receive a certificate?
-                    </button>
+                    <button class="faq-question" onclick="toggleFAQ(this)">Will students receive a certificate?</button>
                     <div class="faq-answer">
                         <p>Yes! Upon completing the workshop and submitting all projects, students receive a verifiable digital certificate of participation. This certificate is shareable and recognized in educational communities.</p>
                     </div>
                 </div>
-
                 <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFAQ(this)">
-                        What is the refund policy?
-                    </button>
+                    <button class="faq-question" onclick="toggleFAQ(this)">What is the refund policy?</button>
                     <div class="faq-answer">
                         <p>We offer a full refund if requested before the workshop starts (by 14 July 2026). If you request a refund after 2 sessions have completed, we offer a 50% refund. No refunds are available after 50% of the workshop is complete.</p>
                     </div>
@@ -1389,64 +1083,29 @@
             <div class="registration-content">
                 <h2>Reserve your seat</h2>
                 <p>Register for the July 2026 cohort. Fill in your details and our team will get in touch to confirm your seat. Limited spots available!</p>
-                <ul style="list-style: none; margin-top: 2rem;">
-                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
-                        <span style="font-size: 1.5rem;">✓</span>
-                        <span>Get instant confirmation email</span>
-                    </li>
-                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
-                        <span style="font-size: 1.5rem;">✓</span>
-                        <span>Receive curriculum overview</span>
-                    </li>
-                    <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
-                        <span style="font-size: 1.5rem;">✓</span>
-                        <span>Priority support from our team</span>
-                    </li>
+                <ul class="registration-benefits">
+                    <li><span class="check">✓</span><span>Get instant confirmation email</span></li>
+                    <li><span class="check">✓</span><span>Receive curriculum overview</span></li>
+                    <li><span class="check">✓</span><span>Priority support from our team</span></li>
                 </ul>
             </div>
-
             <div class="registration-form">
-                <form id="registrationForm">
+                <form id="registrationForm" novalidate>
                     <div class="form-group">
                         <label for="fullName">Full name</label>
-                        <input 
-                            type="text" 
-                            id="fullName" 
-                            name="fullName" 
-                            placeholder="Enter your full name"
-                            required
-                        >
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
                     </div>
-
                     <div class="form-group">
                         <label for="email">Email address</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
-                            placeholder="your@email.com"
-                            required
-                        >
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
                     </div>
-
                     <div class="form-group">
                         <label for="phone">Phone number</label>
-                        <input 
-                            type="tel" 
-                            id="phone" 
-                            name="phone" 
-                            placeholder="+91 98765 43210"
-                            required
-                        >
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
                     </div>
-
                     <button type="submit" class="form-submit">Submit Registration</button>
-                    
                     <div class="form-feedback" id="formFeedback"></div>
-
-                    <div class="form-note">
-                        By registering you agree to be contacted about this workshop. We never share your details.
-                    </div>
+                    <div class="form-note">By registering you agree to be contacted about this workshop. We never share your details.</div>
                 </form>
             </div>
         </div>
@@ -1457,9 +1116,8 @@
         <div class="footer-container">
             <div class="footer-section">
                 <h3>🚀 MySchool</h3>
-                <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">AI & Robotics Summer Workshop for curious young learners aged 8 – 14.</p>
+                <p>AI &amp; Robotics Summer Workshop for curious young learners aged 8 – 14.</p>
             </div>
-
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
@@ -1469,16 +1127,14 @@
                     <li><a href="#register">Register</a></li>
                 </ul>
             </div>
-
             <div class="footer-section">
                 <h3>Contact</h3>
                 <ul>
-                    <li><a href="mailto:hello@rominds.school">info@myschool.com</a></li>
+                    <li><a href="mailto:info@myschool.com">info@myschool.com</a></li>
                     <li><a href="tel:+919876543210">+91 98765 43210</a></li>
                     <li><a href="#">Bengaluru, India</a></li>
                 </ul>
             </div>
-
             <div class="footer-section">
                 <h3>Follow</h3>
                 <ul>
@@ -1488,7 +1144,6 @@
                 </ul>
             </div>
         </div>
-
         <div class="footer-bottom">
             <p>© 2026 MySchool. All rights reserved. Crafted with care for young innovators.</p>
         </div>
@@ -1498,43 +1153,33 @@
         // SMOOTH SCROLL NAVIGATION
         function scrollToSection(selector) {
             const element = document.querySelector(selector);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
+            if (element) element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // MOBILE MENU TOGGLE (fixed!)
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const btn = document.getElementById('mobileMenuBtn');
+            const isOpen = navLinks.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen);
+            btn.textContent = isOpen ? '✕' : '☰';
         }
 
         // HEADER SCROLL EFFECT
         window.addEventListener('scroll', () => {
             const header = document.getElementById('header');
-            if (window.scrollY > 10) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
+            header.classList.toggle('scrolled', window.scrollY > 10);
         });
 
         // FAQ ACCORDION TOGGLE
         function toggleFAQ(button) {
             const faqItem = button.parentElement;
             const isActive = faqItem.classList.contains('active');
-
-            // Close all FAQs
-            document.querySelectorAll('.faq-item').forEach(item => {
-                item.classList.remove('active');
-            });
-
-            // Open clicked FAQ if it wasn't open
-            if (!isActive) {
-                faqItem.classList.add('active');
-            }
+            document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+            if (!isActive) faqItem.classList.add('active');
         }
 
         // SCROLL REVEAL ANIMATION
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1542,68 +1187,56 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
 
-        document.querySelectorAll('.scroll-reveal').forEach(el => {
-            observer.observe(el);
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // CLOSE MOBILE MENU ON LINK CLICK
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                if (navLinks.classList.contains('open')) toggleMobileMenu();
+            });
+        });
+
+        // CLOSE MOBILE MENU ON ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const navLinks = document.getElementById('navLinks');
+                if (navLinks.classList.contains('open')) toggleMobileMenu();
+            }
         });
 
         // FORM SUBMISSION
         document.getElementById('registrationForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-
             const submitBtn = document.querySelector('.form-submit');
-            const feedback = document.getElementById('formFeedback');
             const formData = new FormData(e.target);
-
-            // Validate inputs
             const fullName = formData.get('fullName').trim();
             const email = formData.get('email').trim();
             const phone = formData.get('phone').trim();
 
             if (!fullName || !email || !phone) {
-                showFormFeedback('Please fill in all fields', 'error');
-                return;
+                showFormFeedback('Please fill in all fields', 'error'); return;
             }
-
             if (!validateEmail(email)) {
-                showFormFeedback('Please enter a valid email address', 'error');
-                return;
+                showFormFeedback('Please enter a valid email address', 'error'); return;
             }
-
             if (!validatePhone(phone)) {
-                showFormFeedback('Please enter a valid phone number', 'error');
-                return;
+                showFormFeedback('Please enter a valid phone number', 'error'); return;
             }
 
-            // Show loading state
             submitBtn.classList.add('loading');
             submitBtn.disabled = true;
             submitBtn.textContent = 'Registering...';
 
             try {
-                // Simulate API call (replace with real API endpoint)
-                await new Promise(resolve => setTimeout(resolve, 2000));
-
-                // Success
+                await new Promise(resolve => setTimeout(resolve, 2000)); // simulate API
                 showFormFeedback('✓ Registration successful! We\'ll contact you shortly.', 'success');
                 e.target.reset();
-                submitBtn.classList.remove('loading');
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Submit Registration';
-
-                // Optional: Send data to backend
-                // await fetch('/api/register', {
-                //     method: 'POST',
-                //     headers: { 'Content-Type': 'application/json' },
-                //     body: JSON.stringify({
-                //         fullName,
-                //         email,
-                //         phone
-                //     })
-                // });
             } catch (error) {
                 showFormFeedback('Registration failed. Please try again.', 'error');
+            } finally {
                 submitBtn.classList.remove('loading');
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Submit Registration';
@@ -1614,100 +1247,35 @@
             const feedback = document.getElementById('formFeedback');
             feedback.textContent = message;
             feedback.className = `form-feedback ${type}`;
-            
-            if (type === 'success') {
-                setTimeout(() => {
-                    feedback.style.display = 'none';
-                }, 5000);
-            }
+            if (type === 'success') setTimeout(() => { feedback.style.display = 'none'; }, 5000);
         }
 
         function validateEmail(email) {
-            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return re.test(email);
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         }
-
         function validatePhone(phone) {
-            const re = /^[\d\s\-\+()]+$/;
-            return re.test(phone) && phone.replace(/\D/g, '').length >= 10;
+            return /^[\d\s\-\+()]+$/.test(phone) && phone.replace(/\D/g, '').length >= 10;
         }
-
-        // MOBILE MENU TOGGLE
-        .nav-links {
-    position: absolute;
-    top: 70px;
-    left: 0;
-    width: 100%;
-    background: white;
-    flex-direction: column;
-    padding: 1rem;
-}
-        }
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (document.querySelector('.nav-links').style.display === 'flex') {
-                    toggleMobileMenu();
-                }
-            });
-        });
-
-        // KEYBOARD ACCESSIBILITY
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                // Close mobile menu
-                const navLinks = document.querySelector('.nav-links');
-                if (navLinks.style.display === 'flex') {
-                    toggleMobileMenu();
-                }
-            }
-        });
-
-        // PAGE LOAD ANIMATION
-        window.addEventListener('load', () => {
-            document.body.style.opacity = '1';
-        });
 
         // BUTTON RIPPLE EFFECT
         document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
-            button.addEventListener('click', function(e) {
+            button.addEventListener('click', function (e) {
                 const ripple = document.createElement('span');
                 const rect = this.getBoundingClientRect();
                 const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-
                 ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
                 ripple.classList.add('ripple');
-
                 this.appendChild(ripple);
                 setTimeout(() => ripple.remove(), 600);
             });
         });
 
-        // FORM INPUT ANIMATION
-        document.querySelectorAll('.form-group input').forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.classList.add('focused');
-            });
-
-            input.addEventListener('blur', function() {
-                if (!this.value) {
-                    this.parentElement.classList.remove('focused');
-                }
-            });
-        });
-
-        // DISABLE BUTTON DURING LOADING
-        window.addEventListener('beforeunload', () => {
-            const submitBtn = document.querySelector('.form-submit');
-            if (submitBtn && submitBtn.disabled) {
-                submitBtn.disabled = false;
-            }
-        });
+        // PAGE LOAD ANIMATION
+        window.addEventListener('load', () => { document.body.style.opacity = '1'; });
+        // Fallback in case load already fired
+        setTimeout(() => { document.body.style.opacity = '1'; }, 300);
 
         console.log('🚀 MySchool website loaded successfully!');
     </script>
